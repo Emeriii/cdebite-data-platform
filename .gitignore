@@ -1,0 +1,43 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl.backup
+
+# Airflow
+airflow/logs/
+airflow.db/
+airflow.cfg
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# IDE and operating system
+.DS_Store
+.idea/
+.vscode/
+
+# Temporary files
+*.log
+tmp/
+
