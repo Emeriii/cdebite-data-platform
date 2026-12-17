@@ -43,6 +43,27 @@ class Settings(BaseSettings):
             "courier_shifts_incentives": self.gsheet_courier_shifts_id,
             "marketing_campaigns_promos": self.gsheet_marketing_promos_id,
         }
+    gsheet_marketing_promos_id: str = ""
+
+    # AWS credentials (used only for session-scoped Snowflake Temporary Stage)
+    aws_access_key_id: str = ""
+    aws_secret_access_key: str = ""
+
+    # Snowflake
+    snowflake_organization_name: str = ""
+    snowflake_account_name: str = ""
+    snowflake_user: str = ""
+    snowflake_role: str = "ACCOUNTADMIN"
+    snowflake_warehouse: str = "CDEBITE_WH_DEV"
+    snowflake_database: str = "CDEBITE_DEV"
+    snowflake_schema: str = "RAW"
+    snowflake_private_key_path: Path = Path("./rsa_key.pem")
+
+
+    @property
+    def snowflake_account(self) -> str:
+        """Combined ORG-ACCOUNT identifier expected by snowflake-connector-python."""
+        return f"{self.snowflake_organization_name}-{self.snowflake_account_name}"
 
 
 @lru_cache(maxsize=1)

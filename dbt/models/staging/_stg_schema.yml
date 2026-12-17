@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: "Cleaned and deduplicated CDEBite user profiles"
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: email
+        data_tests: [not_null]
+
+  - name: stg_restaurants
+    description: "Cleaned and deduplicated restaurant partner records"
+    columns:
+      - name: restaurant_id
+        data_tests: [unique, not_null]
+
+  - name: stg_orders
+    description: "Cleaned order lifecycle records with standardized promo codes"
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests: [not_null]
+      - name: restaurant_id
+        data_tests: [not_null]
+
+  - name: stg_order_items
+    description: "Cleaned line-item records per order"
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests: [not_null]
+
+  - name: stg_payments
+    description: "Cleaned payment attempt records (including retries)"
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests: [not_null]
+
+  - name: stg_couriers
+    description: "Cleaned courier roster records"
+    columns:
+      - name: courier_id
+        data_tests: [unique, not_null]
+
+  - name: stg_app_events
+    description: "Cleaned clickstream events with parsed cart_value and item_count JSON"
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+
+  - name: stg_driver_gps_pings
+    description: "Deduplicated courier GPS telemetry pings"
+    columns:
+      - name: ping_id
+        data_tests: [unique, not_null]
+
+  - name: stg_restaurant_commission_contracts
+    description: "Historical SCD Type 2 restaurant commission contracts"
+    columns:
+      - name: contract_id
+        data_tests: [unique, not_null]
+
+  - name: stg_support_refunds_disputes
+    description: "Cleaned support refund tickets with normalized order UUIDs"
+    columns:
+      - name: ticket_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests: [not_null]
+
+  - name: stg_courier_shifts_incentives
+    description: "Cleaned courier shift schedules, hourly pay, and peak order bonuses"
+    columns:
+      - name: shift_id
+        data_tests: [unique, not_null]
+
+  - name: stg_marketing_campaigns_promos
+    description: "Cleaned marketing promo campaigns with renamed campaign_id and uppercase promo_code"
+    columns:
+      - name: campaign_id
+        data_tests: [unique, not_null]
+      - name: promo_code
+        data_tests: [unique, not_null]

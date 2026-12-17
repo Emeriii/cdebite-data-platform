@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: "Customer dimension with lifetime GMV, promo acquisition, and repeat flags"
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+
+  - name: dim_restaurants
+    description: "Restaurant dimension with active commission contract and prep SLA metrics"
+    columns:
+      - name: restaurant_id
+        data_tests: [unique, not_null]
+
+  - name: dim_couriers
+    description: "Courier dimension with shift coverage and delivery transit performance"
+    columns:
+      - name: courier_id
+        data_tests: [unique, not_null]
+
+  - name: dim_promos
+    description: "Promotional campaign dimension with redemption, repeat-rate, and margin KPIs"
+    columns:
+      - name: promo_code
+        data_tests: [unique, not_null]
+
+  - name: fct_orders
+    description: "Core order fact table combining net contribution margin, payments, refunds, and delivery SLAs"
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_id
+      - name: restaurant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_restaurants')
+                field: restaurant_id
+      - name: promo_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_promos')
+                field: promo_code
+      - name: net_contribution_margin
+        data_tests: [not_null]
+
+  - name: fct_order_items
+    description: "Order line-item fact table for menu and cuisine revenue analysis"
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+
+  - name: fct_funnel_events
+    description: "Session-level app-to-checkout conversion funnel fact table"
+    columns:
+      - name: session_id
+        data_tests: [unique, not_null]

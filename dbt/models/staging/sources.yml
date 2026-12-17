@@ -1,0 +1,32 @@
+version: 2
+
+sources:
+  - name: raw_postgres
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'CDEBITE_DEV') }}"
+    schema: RAW
+    description: "Raw transactional tables extracted from CDEBite Supabase PostgreSQL"
+    tables:
+      - name: users
+      - name: restaurants
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: couriers
+
+  - name: raw_s3
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'CDEBITE_DEV') }}"
+    schema: RAW
+    description: "Raw telemetry Parquet streams extracted from CDEBite AWS S3"
+    tables:
+      - name: app_events
+      - name: driver_gps_pings
+
+  - name: raw_gsheets
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'CDEBITE_DEV') }}"
+    schema: RAW
+    description: "Raw operational and commercial trackers extracted from Google Sheets"
+    tables:
+      - name: restaurant_commission_contracts
+      - name: support_refunds_disputes
+      - name: courier_shifts_incentives
+      - name: marketing_campaigns_promos
