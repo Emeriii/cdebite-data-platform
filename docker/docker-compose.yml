@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow_dev_password
+      POSTGRES_DB: airflow
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U airflow" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - airflow_pg_data:/var/lib/postgresql/data
+
+  airflow:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: cdebite-data-platform:local
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ../.env
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow_dev_password@postgres/airflow
+      _AIRFLOW_WWW_USER_USERNAME: admin
+      _AIRFLOW_WWW_USER_PASSWORD: admin
+      # container paths for runtime-mounted credentials (never baked into the image)
+      GOOGLE_SERVICE_ACCOUNT_FILE: /opt/airflow/secrets/service-account.json
+      SNOWFLAKE_PRIVATE_KEY_PATH: /opt/airflow/secrets/rsa_key.pem
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../service-account.json:/opt/airflow/secrets/service-account.json:ro
+      - ../rsa_key.pem:/opt/airflow/secrets/rsa_key.pem:ro
+    command: standalone
+
+volumes:
+  airflow_pg_data:
