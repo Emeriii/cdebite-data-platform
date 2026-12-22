@@ -13,5 +13,5 @@ provider "aws" {
 }
 provider "snowflake" {
   authenticator = "SNOWFLAKE_JWT"
-  private_key   = file("${path.root}/../../../rsa_key.pem")
+  private_key   = fileexists("${path.root}/../../../rsa_key.pem") ? file("${path.root}/../../../rsa_key.pem") : null
 }
